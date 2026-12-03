@@ -1,0 +1,7 @@
+__pycache__/
+.pytest_cache/
+venv/
+.venv/
+models/
+A Rice Leaf Disease Image Dataset for Multi-Class/
+*.py[cod]

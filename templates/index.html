@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rice Leaf Disease Classifier</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <main class="page">
+      <section class="card">
+        <p class="eyebrow">CNN image classification</p>
+        <h1>Rice Leaf Disease Detection</h1>
+        <p class="intro">Upload a clear photo of a rice leaf to get a model prediction across the trained disease classes.</p>
+
+        <div class="status {% if 'missing' in model_status.lower() %}status-warning{% endif %}" role="status">
+          {{ model_status }}
+        </div>
+
+        <form method="post" enctype="multipart/form-data">
+          <label for="image">Choose a leaf image</label>
+          <input id="image" name="image" type="file" accept=".jpg,.jpeg,.png,.bmp,.gif" required>
+          <button type="submit">Classify image</button>
+        </form>
+
+        {% if error %}
+          <p class="message error" role="alert">{{ error }}</p>
+        {% endif %}
+
+        {% if prediction %}
+          <section class="result" aria-live="polite">
+            <p class="eyebrow">Prediction</p>
+            <h2>{{ prediction.name }}</h2>
+            <p class="confidence">{{ "%.1f"|format(prediction.confidence * 100) }}% confidence</p>
+            {% if alternatives %}
+              <h3>Other likely classes</h3>
+              <ul>
+                {% for item in alternatives %}
+                  <li>{{ item.name }} <span>{{ "%.1f"|format(item.confidence * 100) }}%</span></li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </section>
+        {% endif %}
+
+        <p class="disclaimer">This is an educational model, not an agricultural diagnosis. Results can be wrong; consult an agricultural expert before making treatment decisions.</p>
+      </section>
+    </main>
+  </body>
+</html>
